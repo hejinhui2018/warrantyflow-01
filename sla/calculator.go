@@ -11,7 +11,7 @@ func ActiveDuration(c domain.Claim, now time.Time) time.Duration {
 		return 0
 	}
 	paused := time.Duration(0)
-	for _, p := range normalized(c.Pauses, c.OpenedAt, end) {
+	for _, p := range merge(normalized(c.Pauses, c.OpenedAt, end)) {
 		paused += p.End.Sub(p.Start)
 	}
 	active := end.Sub(c.OpenedAt) - paused
